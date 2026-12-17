@@ -66,6 +66,14 @@ document.addEventListener("DOMContentLoaded", function () {
   // Assign the nextQuestion function to the buttons
   document.querySelectorAll(".answer-button").forEach(button => {
     button.addEventListener("click", function () {
+      // Not currently insured -> different call number on the final screen
+      if (button.dataset.insured) {
+        const call = document.getElementById("finalCall");
+        if (call && button.dataset.insured === "no") {
+          call.href = "tel:+17257052609";
+          call.textContent = "1-725-705-2609";
+        }
+      }
       nextQuestion(currentQuestionIndex + 1);
     });
   });
